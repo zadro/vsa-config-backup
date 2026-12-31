@@ -42,9 +42,9 @@ The script then saves the current settings to `configbackup-original.json`, appl
 
 ## What the API requires
 
-- `lastSuccessfulBackup` must be sent back exactly as read. Removing it returns a 400.
+- `lastSuccessfulBackup` must be included in the PUT. Leaving it out returns a 400.
 - SNMP notifications must be off unless SNMP is configured in General Options, or the update returns a 400. The script turns them off.
-- The schedule's `localTime` is UTC on the appliance, so `10:00` runs at 10:00 UTC.
+- The schedule's `localTime` is treated as UTC, even with the appliance set to a local time zone, so `10:00` runs at 10:00 UTC.
 - The login token expires after a few minutes, so run the script in one go.
 
 ## Undo
